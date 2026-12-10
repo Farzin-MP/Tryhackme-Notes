@@ -25,13 +25,13 @@ It's an instruction on how to access a resource on the internet.
 ## Making a Request
 It's possible to make a request to a web server with just one line:
 
-`GET / HTTP/1.1`
+GET / HTTP/1.1`
 * `GET` — The request method
 * `/` — The path / the page that's being requested
 * `HTTP/1.1` — The HTTP protocol version
 
 ### Example Request
-```http
+`http
 GET / HTTP/1.1
 Host: tryhackme.com
 User-Agent: Mozilla/5.0 Firefox/87.0
