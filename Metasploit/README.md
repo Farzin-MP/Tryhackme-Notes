@@ -1,4 +1,9 @@
 Metasploit Framework — Jr Pentester Notes (TryHackMe)
+
+
+
+
+
 PART 1: CONCEPTS
 1. Metasploit Framework vs Metasploit Pro
 
@@ -77,6 +82,12 @@ PAYLOAD — which payload to pair with the exploit.
 LHOST — Local Host: your own attacking machine's IP (where the reverse connection comes back to).
 LPORT — Local Port: the port on your machine that listens for the reverse connection.
 SESSION — the ID of an existing session, used by post-exploitation modules.
+
+
+
+
+
+
 PART 2: COMMANDS
 
 Each command below includes what it does, syntax, an example, and notes on when/why you'd use it.
