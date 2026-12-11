@@ -31,7 +31,7 @@ GET / HTTP/1.1`
 * `HTTP/1.1` — The HTTP protocol version
 
 ### Example Request
-`http
+http
 GET / HTTP/1.1
 Host: tryhackme.com
 User-Agent: Mozilla/5.0 Firefox/87.0
@@ -59,6 +59,8 @@ Content-Length: 98
 • 200 OK — Tells request has completed successfully
 • Server: nginx/1.15.8 — Web server software and version number
 • <html> ... </html> — The info that was requested
+
+
 Similar HTTP Methods
 1. GET Request: To get info from a web server.
 2. POST Request: Used for submitting data to a web server to create new records.
