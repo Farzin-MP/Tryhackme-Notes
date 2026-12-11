@@ -113,3 +113,206 @@ Launches the Metasploit console, the entry point to everything else in this list
 
 ```
 msfconsole
+msfconsole -q    # skip the banner
+```
+
+### `search`
+
+Searches the module database by name, CVE number, or target system.
+
+```
+search <term>
+search type:<module_type> platform:<platform> cve:<cve>
+```
+
+**Examples:** `search ms17-010`, `search type:auxiliary telnet`, `search apache`
+
+- Returns a numbered list; you can `use` a result by its full path or its number.
+- Run `help search` to see every available filter.
+
+### `use`
+
+Selects a module and enters its context so you can configure and run it.
+
+```
+use <module_path>
+use <number>
+```
+
+**Example:** `use exploit/windows/smb/ms17_010_eternalblue` or `use 4`
+
+- Changes your prompt to reflect the selected module.
+- Needed before you can set module-specific options or run/exploit.
+
+### `back`
+
+Leaves the current module context and returns to the plain `msf6 >` prompt. Module settings aren't lost; they just become inactive until you `use` that module again.
+
+```
+back
+```
+
+Use it when switching to a different module (e.g. from an exploit to a scanner).
+
+### `show options`
+
+Lists every parameter the current module accepts, whether it's required, and its current value.
+
+```
+show options
+```
+
+Use it right after `use`-ing a module. Output differs by module type (exploit vs auxiliary vs post).
+
+### `show <module_type>`
+
+Lists modules of a given type, e.g. compatible payloads for the selected exploit.
+
+```
+show payloads
+show exploits
+show auxiliary
+```
+
+- After `use`-ing an exploit, `show payloads` lists only payloads compatible with it.
+- From the bare `msf6 >` prompt (no module selected), `show` lists all modules of that type.
+
+### `set`
+
+Sets a parameter's value, but **only within the current module's context**. If you switch modules, the value is lost.
+
+```
+set <PARAMETER_NAME> <value>
+```
+
+**Examples:** `set RHOSTS 10.10.165.39`, `set LPORT 6666`
+
+- Run with no value to print the current value of that option.
+- Run with nothing at all to print every currently-set option.
+
+### `setg`
+
+Same as `set`, but the value becomes **global**. It stays set after you switch modules, until you exit Metasploit or clear it.
+
+```
+setg <PARAMETER_NAME> <value>
+```
+
+**Example:** `setg RHOSTS 10.10.19.23`
+
+- Useful when testing the same target with several modules in a row (e.g. a scanner, then an exploit).
+- **Caveat:** it's easy to forget a global value is still set and accidentally aim a later module at the wrong target. Check with `show options` or plain `setg` (no arguments).
+
+### `unset`
+
+Clears one specific parameter's value in the current module.
+
+```
+unset <PARAMETER_NAME>
+```
+
+**Example:** `unset RHOSTS`
+
+### `unset all`
+
+Clears every parameter set in the current module's context at once, resetting it to defaults.
+
+```
+unset all
+```
+
+### `unsetg`
+
+Clears a global value that was set with `setg`.
+
+```
+unsetg <PARAMETER_NAME>
+```
+
+This is the specific command for clearing a set payload or any other globally-set parameter.
+
+### `info`
+
+Displays full details about a module: author(s), description, available targets, references/CVEs, whether `check` is supported, and more. This is not a help menu; it documents the module itself.
+
+```
+info                    # while inside a module's context
+info <module_path>      # from anywhere
+```
+
+**Examples:** `info exploit/windows/smb/ms17_010_eternalblue`, `info auxiliary/scanner/ssh/ssh_login`
+
+### `help`
+
+Shows usage instructions, either general or for one specific command.
+
+```
+help
+help <command>
+```
+
+**Examples:** `help set`, `help search`
+
+### `check`
+
+For modules that support it, tests whether the target is actually vulnerable **without** running the full exploit. Safer than firing blind, since some exploits can crash or destabilize a target.
+
+```
+check
+```
+
+- Use it while in a module's context, after setting required options.
+- Not every module supports it. The `info` output shows "Check supported: Yes/No".
+
+### `exploit` / `run`
+
+Executes the currently configured module.
+
+```
+exploit
+run
+```
+
+- They're aliases. `run` exists because "exploit" didn't make sense for non-exploit modules like scanners.
+- `exploit -z` runs the exploit and immediately backgrounds the resulting session, returning you to the module's context prompt instead of dropping you into the new session.
+
+### `background`
+
+Leaves an active session (e.g. Meterpreter) and returns to the previous msfconsole/module prompt **without killing the session**.
+
+```
+background
+```
+
+Run it from inside the session, or press `Ctrl+Z` as a shortcut.
+
+### `sessions`
+
+Lists all active sessions, or interacts with one of them.
+
+```
+sessions            # list all
+sessions -i <id>    # interact with a specific one
+```
+
+**Example:** `sessions -i 2` drops you into session 2's Meterpreter (or shell) prompt. Works from the bare `msf6 >` prompt or from inside any module context.
+
+### Plain Linux Commands Inside msfconsole
+
+msfconsole supports most normal shell commands directly, since you haven't actually left your own machine's shell.
+
+- **Works:** `ls`, `ping -c 1 <ip>`, `clear`, `history`, `exit`, `exit -y` (skips the exit confirmation)
+- **Does not work:** output redirection. For example, `help > help.txt` fails with "No such command". To save output, redirect at the OS shell level or use Metasploit's own logging features.
+
+---
+
+## Quick Reference: Fill-in Answers
+
+| Task | Command |
+|------|---------|
+| Set LPORT to 6666 | `set LPORT 6666` |
+| Set global RHOSTS to 10.10.19.23 | `setg RHOSTS 10.10.19.23` |
+| Clear a set payload | `unsetg PAYLOAD` (or `unset PAYLOAD` if it was set locally, not globally) |
+| Proceed with exploitation | `exploit` (or `run`) |
+```
+msfconsole
